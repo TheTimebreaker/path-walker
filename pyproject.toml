@@ -1,7 +1,7 @@
 [project]
-name = "path-walker"
-version = "1.0.0"
-description = "Add your description here"
+name = "everything-path-walker"
+version = "1.0.1"
+description = "An easy frontend for traversing directories using Everything search."
 readme = "README.md"
 license = { file = "UNLICENSE" }
 authors = [
@@ -19,7 +19,7 @@ dev = [
 ]
 
 [project.scripts]
-path-walker = "path_walker:main"
+everything-path-walker = "everything_path_walker:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
