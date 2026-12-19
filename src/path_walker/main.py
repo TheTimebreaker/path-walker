@@ -52,6 +52,16 @@ def iter_directories(
     *,
     force: Walker | None = None,
 ) -> Generator[Path]:
+    """Yields directory paths for all directories that are inside the input_dir.
+
+    Args:
+        input_dir (Path): Directory path that will be the root directory for the search,
+        include_subdirs (bool, optional): Choose whether to also search in subdirectories. Defaults to True.
+        force (Walker | None, optional): Force the usage of one specific subfunction. Defaults to None (let ME choose).
+
+    Yields:
+        Generator[Path]: Paths to the directories that were found.
+    """
     use = get_use_var(force)
     func = get_filesystem_function(use)
     generator = func(
@@ -69,6 +79,18 @@ def iter_files(
     *,
     force: Walker | None = None,
 ) -> Generator[Path]:
+    """Yields file paths for all files that are inside the input_dir.
+
+    Args:
+        input_dir (Path): Directory path that will be the root directory for the search,
+        include_subdirs (bool, optional): Choose whether to also search in subdirectories. Defaults to True.
+        allowed_file_extensions (Iterable[str] | None, optional): Allows limiting search to only files with these file extensions. \
+        Every entry of this Iterable MUST contain the extension dot (e.g. ".jpg"). Defaults to None.
+        force (Walker | None, optional): Force the usage of one specific subfunction. Defaults to None (let ME choose).
+
+    Yields:
+        Generator[Path]: Paths to the files that were found.
+    """
     use = get_use_var(force)
     func = get_filesystem_function(use)
     generator = func(
