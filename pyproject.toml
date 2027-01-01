@@ -1,6 +1,6 @@
 [project]
 name = "everything-path-walker"
-version = "1.0.1"
+version = "1.1.0"
 description = "An easy frontend for traversing directories using Everything search."
 readme = "README.md"
 license = { file = "UNLICENSE" }
