@@ -12,6 +12,7 @@ def iter_filesystem_es(
     include_subdirs: bool = True,
     return_type: Literal["files", "directories", "both"] = "files",
     allowed_file_extensions: Iterable[str] | None = None,
+    disallowed_file_extensions: Iterable[str] | None = None,
 ) -> Generator[Path]:
     logging.info(
         "Using 'Everything search' to iter elements from %s (%s).",
@@ -37,6 +38,8 @@ def iter_filesystem_es(
         cmd.append(f"depth:{input_depth+1}")
     if allowed_file_extensions:
         cmd.append(f"ext:{';'.join(allowed_file_extensions)}")
+    if disallowed_file_extensions:
+        cmd.append(f"!ext:{';'.join(disallowed_file_extensions)}")
     if return_type == "directories":
         cmd.append("/ad")
     elif return_type == "files":

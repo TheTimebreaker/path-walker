@@ -10,6 +10,7 @@ def iter_filesystem_walk(
     include_subdirs: bool = True,
     return_type: Literal["files", "directories", "both"] = "files",
     allowed_file_extensions: Iterable[str] | None = None,
+    disallowed_file_extensions: Iterable[str] | None = None,
 ) -> Generator[Path]:
     logging.info(
         "Using 'os.walk' to iter elements from %s (%s).",
@@ -22,7 +23,9 @@ def iter_filesystem_walk(
             if return_type in ("files", "both"):
                 for file in files:
                     p = Path(root) / file
-                    if allowed_file_extensions is None or p.suffix in allowed_file_extensions:
+                    passed_allowed = allowed_file_extensions is None or p.suffix in allowed_file_extensions
+                    passed_disallowed = disallowed_file_extensions is None or p.suffix not in disallowed_file_extensions
+                    if passed_allowed and passed_disallowed:
                         yield p
             if return_type in ("directories", "both"):
                 for dir in dirs:
@@ -30,7 +33,9 @@ def iter_filesystem_walk(
     else:
         for p in input_dir.iterdir():
             if return_type in ("files", "both") and p.is_file():
-                if allowed_file_extensions is None or p.suffix in allowed_file_extensions:
+                passed_allowed = allowed_file_extensions is None or p.suffix in allowed_file_extensions
+                passed_disallowed = disallowed_file_extensions is None or p.suffix not in disallowed_file_extensions
+                if passed_allowed and passed_disallowed:
                     yield p
             if return_type in ("directories", "both") and p.is_dir():
                 yield p

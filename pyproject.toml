@@ -34,6 +34,7 @@ exclude = [
   "build",
   "dist",
   "__pycache__",
+  "test.py",
 ]
 
 [tool.ruff.lint]
@@ -82,7 +83,7 @@ disallow_any_generics = true
 check_untyped_defs = true
 warn_unused_ignores = true
 warn_return_any = true
-exclude = [".venv*"]
+exclude = [".venv*", "test.py",]
 
 
 [[tool.mypy.overrides]]

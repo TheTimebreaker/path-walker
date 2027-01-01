@@ -21,6 +21,7 @@ class FilesystemFunction(Protocol):
         include_subdirs: bool = True,
         return_type: Literal["files", "directories", "both"] = "files",
         allowed_file_extensions: Iterable[str] | None = None,
+        disallowed_file_extensions: Iterable[str] | None = None,
     ) -> Generator[Path]: ...
 
 
@@ -76,6 +77,7 @@ def iter_files(
     input_dir: Path,
     include_subdirs: bool = True,
     allowed_file_extensions: Iterable[str] | None = None,
+    disallowed_file_extensions: Iterable[str] | None = None,
     *,
     force: Walker | None = None,
 ) -> Generator[Path]:
@@ -85,7 +87,9 @@ def iter_files(
         input_dir (Path): Directory path that will be the root directory for the search,
         include_subdirs (bool, optional): Choose whether to also search in subdirectories. Defaults to True.
         allowed_file_extensions (Iterable[str] | None, optional): Allows limiting search to only files with these file extensions. \
-        Every entry of this Iterable MUST contain the extension dot (e.g. ".jpg"). Defaults to None.
+        Every entry of this Iterable MUST contain the extension dot (e.g. ".jpg"). Defaults to None, meaning all files are allowed.
+        disallowed_file_extensions (Iterable[str] | None, optional): Allows excluding from search files with these file extensions. \
+        Every entry of this Iterable MUST contain the extension dot (e.g. ".jpg"). Defaults to None, meaning no files are excluded.
         force (Walker | None, optional): Force the usage of one specific subfunction. Defaults to None (let ME choose).
 
     Yields:
@@ -98,5 +102,6 @@ def iter_files(
         include_subdirs=include_subdirs,
         return_type="files",
         allowed_file_extensions=allowed_file_extensions,
+        disallowed_file_extensions=disallowed_file_extensions,
     )
     return generator
