@@ -6,6 +6,9 @@ dist/
 wheels/
 *.egg-info
 
+# Local testing file
+test.py
+
 # Virtual environments
 .venv
 
